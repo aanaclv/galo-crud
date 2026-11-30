@@ -2,6 +2,8 @@ FAIXA_PH_ADEQUADO = (5.5, 7.0)
 FAIXA_FOSFORO_MEDIO = (10, 20)
 FAIXA_POTASSIO_MEDIO = (50, 100)
 
+LIMITE_MAX_FOSFORO = 150
+LIMITE_MAX_POTASSIO = 300
 
 def classificar_ph(ph):
 
@@ -42,7 +44,7 @@ def classificar_potassio(potassio):
 def gerar_diagnostico(ph, fosforo, potassio):
 
     if not validar_dados(ph, fosforo, potassio):
-        raise ValueError("Os dados informados são inválidos.")
+        raise ValueError("Os dados informados estão fora da margem comum, reveja suas informações.")
 
     diagnostico = {
         "ph": ph,
@@ -83,8 +85,11 @@ def validar_dados(ph, fosforo, potassio):
     if isinstance(potassio, bool) or not isinstance(potassio, (int, float)):
         return False
 
-    # Ajustado: limita pH ao intervalo válido [0, 14] e rejeita valores negativos
-    if ph < 0 or ph > 14 or fosforo < 0 or potassio < 0:
+    if (
+        ph < 0 or ph > 14
+        or fosforo < 0 or fosforo > LIMITE_MAX_FOSFORO
+        or potassio < 0 or potassio > LIMITE_MAX_POTASSIO
+    ):
         return False
 
     return True

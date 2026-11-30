@@ -12,5 +12,19 @@
         "email": "ana123@gmail.com",
         "salt": "91189a7a7940e5978cab13180011a588",
         "senha_hash": "7cadf2ff8bccd2891b05d2b38f5e9c19a060b2aae2927553be7ba04dfd7de362"
+    },
+    {
+        "id": "65421beb67c87cf2",
+        "nome": "isa",
+        "email": "isa@gmail.com",
+        "salt": "f6c6ed65a00ed70a764f60dd4dfe31a5",
+        "senha_hash": "fa9a02f6772b823ff28d6c5401977da3223206962c3997e2a26acc3b9ec4ae57"
+    },
+    {
+        "id": "3c76b2d11098580e",
+        "nome": "isab@gmail.com",
+        "email": "isab@gmail.com",
+        "salt": "879b79bb9da08af56180ff14d1a7a4a0",
+        "senha_hash": "6a2136ab9e7d072f20031d44a98000cd5d0d53a9a9fe846f1b50817af554e62a"
     }
 ]

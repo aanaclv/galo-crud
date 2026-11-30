@@ -54,5 +54,113 @@
             "prioridade_potassio": "Alta",
             "recomendacoes": []
         }
+    },
+    {
+        "id": "302a2e9f7e6e8379",
+        "usuario_id": "65421beb67c87cf2",
+        "solo_id": "1ec2b1f922f501eb",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T12:19:59",
+        "diagnostico": {
+            "ph": 7.0,
+            "classificacao_ph": "Adequado",
+            "fosforo": 200.0,
+            "prioridade_fosforo": "Baixa",
+            "potassio": 70.0,
+            "prioridade_potassio": "Média",
+            "recomendacoes": []
+        }
+    },
+    {
+        "id": "0f694276304a909c",
+        "usuario_id": "65421beb67c87cf2",
+        "solo_id": "1ec2b1f922f501eb",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T13:42:40",
+        "diagnostico": {
+            "ph": 7.0,
+            "classificacao_ph": "Adequado",
+            "fosforo": 200.0,
+            "prioridade_fosforo": "Baixa",
+            "potassio": 50.0,
+            "prioridade_potassio": "Média",
+            "recomendacoes": []
+        }
+    },
+    {
+        "id": "772a7ed92ed5e4ec",
+        "usuario_id": "65421beb67c87cf2",
+        "solo_id": "1ec2b1f922f501eb",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T13:43:20",
+        "diagnostico": {
+            "ph": 7.0,
+            "classificacao_ph": "Adequado",
+            "fosforo": 300.0,
+            "prioridade_fosforo": "Baixa",
+            "potassio": 50.0,
+            "prioridade_potassio": "Média",
+            "recomendacoes": []
+        }
+    },
+    {
+        "id": "0446f69726366dc8",
+        "usuario_id": "65421beb67c87cf2",
+        "solo_id": "1ec2b1f922f501eb",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T13:43:55",
+        "diagnostico": {
+            "ph": 7.0,
+            "classificacao_ph": "Adequado",
+            "fosforo": 800.0,
+            "prioridade_fosforo": "Baixa",
+            "potassio": 400.0,
+            "prioridade_potassio": "Baixa",
+            "recomendacoes": [
+                "Continuar acompanhando os níveis de potássio."
+            ]
+        }
+    },
+    {
+        "id": "ae24cf2b8282fb0f",
+        "usuario_id": "3c76b2d11098580e",
+        "solo_id": "6e38ed775ac65227",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T14:04:20",
+        "diagnostico": {
+            "ph": 8.0,
+            "classificacao_ph": "Alcalino",
+            "fosforo": 12.0,
+            "prioridade_fosforo": "Média",
+            "potassio": 56.0,
+            "prioridade_potassio": "Média",
+            "recomendacoes": [
+                "Melhorar adubação fosfatada."
+            ]
+        }
+    },
+    {
+        "id": "b3ae3b053bf397ea",
+        "usuario_id": "3c76b2d11098580e",
+        "solo_id": "6e38ed775ac65227",
+        "propriedade": "2020",
+        "solo_nome": "2020",
+        "criado_em": "2026-11-30T14:08:53",
+        "diagnostico": {
+            "ph": 5.0,
+            "classificacao_ph": "Ácido",
+            "fosforo": 6.0,
+            "prioridade_fosforo": "Alta",
+            "potassio": 51.0,
+            "prioridade_potassio": "Média",
+            "recomendacoes": [
+                "Aplicar correção da acidez do solo."
+            ]
+        }
     }
 ]
