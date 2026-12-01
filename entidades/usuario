@@ -1,0 +1,138 @@
+import hashlib
+import hmac
+import secrets
+from db import consultar_db, salvar_db
+
+DB_USUARIO = "db_usuario"
+
+
+def texto(valor, campo):
+    if not isinstance(valor, str) or not valor.strip():
+        raise ValueError(f"{campo}: informe um texto válido.")
+    return valor.strip()
+
+
+def _carregar_usuarios():
+    dados = consultar_db(DB_USUARIO)
+    if isinstance(dados, dict):
+        dados = next((dados[c] for c in ("user", "usuarios")
+                      if isinstance(dados.get(c), list)), [])
+    if not isinstance(dados, list):
+        dados = []
+    return [u for u in dados
+            if isinstance(u, dict) and {"email", "salt", "senha_hash"} <= u.keys()]
+
+
+def normalizar_email(email):
+    email = texto(email, "E-mail").lower()
+    partes = email.split("@")
+    if (len(partes) != 2 or not partes[0] or "." not in partes[1]
+            or any(not p for p in partes[1].split("."))
+            or any(c.isspace() for c in email)):
+        raise ValueError("Informe um e-mail válido.")
+    return email
+
+
+def gerar_hash(senha, salt):
+    return hashlib.pbkdf2_hmac(
+        "sha256", senha.encode("utf-8"), bytes.fromhex(salt), 600_000
+    ).hex()
+
+
+def _senha_ok(usuario, senha):
+    return hmac.compare_digest(
+        gerar_hash(senha, usuario["salt"]), usuario["senha_hash"]
+    )
+
+
+def _buscar(usuarios, usuario_id):
+    usuario = next((u for u in usuarios if u["id"] == usuario_id), None)
+    if usuario is None:
+        raise ValueError("Usuário não encontrado.")
+    return usuario
+
+
+def definir_senha(usuario, senha):
+    if not senha or len(senha.strip()) < 4:
+        raise ValueError("A senha deve conter pelo menos 4 caracteres.")
+    salt = secrets.token_hex(16)
+    usuario["salt"] = salt
+    usuario["senha_hash"] = gerar_hash(senha, salt)
+
+
+def perfil_publico(usuario):
+    return {k: v for k, v in usuario.items() if k not in ("salt", "senha_hash")}
+
+
+# CREATE
+def cadastrar_usuario(nome, email, senha):
+    usuarios = _carregar_usuarios()
+    email = normalizar_email(email)
+
+    if any(u["email"] == email for u in usuarios):
+        raise ValueError("E-mail já cadastrado.")
+
+    usuario = {"id": secrets.token_hex(8), "nome": texto(nome, "Nome"), "email": email}
+    definir_senha(usuario, senha)
+
+    usuarios.append(usuario)
+    salvar_db(DB_USUARIO, usuarios)
+    return perfil_publico(usuario)
+
+
+# LOGIN
+def autenticar(email, senha):
+    email = email.strip().lower()
+    for usuario in _carregar_usuarios():
+        if usuario["email"] == email and _senha_ok(usuario, senha):
+            return perfil_publico(usuario)
+    return None
+
+
+# READ
+def consultar_usuario(usuario_id):
+    return perfil_publico(_buscar(_carregar_usuarios(), usuario_id))
+
+
+# UPDATE
+def atualizar_usuario(usuario_id, nome, email, senha_atual, nova_senha=None):
+    usuarios = _carregar_usuarios()
+    email = normalizar_email(email)
+    usuario = _buscar(usuarios, usuario_id)
+
+    if not _senha_ok(usuario, senha_atual):
+        raise ValueError("Senha atual incorreta.")
+    if any(u["email"] == email and u["id"] != usuario_id for u in usuarios):
+        raise ValueError("E-mail já cadastrado.")
+
+    usuario["nome"] = texto(nome, "Nome")
+    usuario["email"] = email
+    if nova_senha:
+        definir_senha(usuario, nova_senha)
+
+    salvar_db(DB_USUARIO, usuarios)
+    return perfil_publico(usuario)
+
+
+# DELETE
+def excluir_usuario(usuario_id, senha):
+    from entidades.solo import listar_solos
+
+    usuarios = _carregar_usuarios()
+    usuario = _buscar(usuarios, usuario_id)
+
+    if not _senha_ok(usuario, senha):
+        raise ValueError("Senha incorreta.")
+
+    try:
+        from services.analise import listar_analises
+        if listar_analises(usuario_id):
+            raise ValueError("Exclua suas análises antes de excluir a conta.")
+    except ImportError:
+        pass
+
+    if listar_solos(usuario_id):
+        raise ValueError("Exclua seus solos e análises antes de excluir a conta.")
+
+    usuarios.remove(usuario)
+    salvar_db(DB_USUARIO, usuarios)
